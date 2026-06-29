@@ -6,7 +6,9 @@ app.use(express.json());
 
 const accessId = '75vtu9tpeqxrxjwte4su';
 const accessKey = 'ae2d6ddcb9814ed4b42e48cf872ffbce';
-const baseUrl = 'https://openapi.tuyain.com';
+
+// UBAH BAGIAN INI: Ganti dari tuyain ke openapi.tuyasg.com (Singapore/Asia)
+const baseUrl = 'https://openapi.tuyasg.com'; 
 
 async function getToken() {
   const t = Date.now().toString();
@@ -22,7 +24,11 @@ app.post('/toggle', async (req, res) => {
     const token = await getToken();
     const t = Date.now().toString();
     const path = `/v1.0/devices/${deviceId}/commands`;
-    const body = { commands: [{ code: 'switch_1', value: action === 'true' }] };
+    
+    // UBAH BAGIAN INI: Supaya fleksibel menerima true/false baik berupa teks maupun boolean asli dari PHP
+    const isTrue = action === true || action === 'true';
+    const body = { commands: [{ code: 'switch_1', value: isTrue }] };
+    
     const bodyHash = CryptoJS.SHA256(JSON.stringify(body)).toString();
     const sign = CryptoJS.HmacSHA256(accessId + token + t + 'POST\n' + bodyHash + '\n\n' + path, accessKey).toString().toUpperCase();
     
