@@ -7,7 +7,7 @@ app.use(express.json());
 const accessId = '75vtu9tpeqxrxjwte4su';
 const accessKey = 'ae2d6ddcb9814ed4b42e48cf872ffbce';
 
-// UBAH BAGIAN INI: Ganti dari tuyain ke openapi.tuyasg.com (Singapore/Asia)
+// UBAH BAGIAN INI: Ganti dari tuyain ke openapi.tuyash.com (Singapore/Asia)
 const baseUrl = 'https://openapi.tuyasg.com'; 
 
 async function getToken() {
